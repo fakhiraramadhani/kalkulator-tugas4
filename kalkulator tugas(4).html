@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>kalkulator sederhana</title>
+
+  <style>
+   body{
+    font-family: Arial;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+   }
+
+   .kalkulator{
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.1);
+    width: 300px;
+   }
+
+   input[type="number"]{
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+   }
+
+   button{
+    width: 23%;
+    margin: 1%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    }
+
+    button:hover{
+      background-color: #45a049;
+    }
+
+    #hasil {
+      margin-top: 15px;
+      font-size: 1.2em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+   
+  <div class="kalkulator">
+    <h2>kalkulator sederhana</h2>
+    <input type="number" id="angka1" placeholder="masukkan angka pertama">
+    <input type="number" id="angka2" placeholder="masukkan angka kedua">
+
+    <div>
+      <button onclick="hitung('+')">+</button>
+      <button onclick="hitung('-')">-</button>
+      <button onclick="hitung('*')">*</button>
+      <button onclick="hitung('/')">÷</button>
+    </div>
+    <div id="hasil">Hasil:</div>
+  </div>
+
+  <script>
+    function hitung(operator){
+      let a = parseFloat(document.getElementById('angka1'.value));
+      let b = parseFloat(document.getElementById('angka2'.value));
+      let hasil = 0;
+
+      if (isNaN(a) || isNaN(b)) {
+        document.getElementById('hasil').innerText = 'Harap isi kedua angka!';
+        return;
+      }
+
+      switch (operator){
+      case '+':a
+        hasil = a + b;
+        break;
+      case '-':a
+        hasil = a - b;
+        break;
+      case '*':a
+        hasil = a * b;
+        break;
+      case '/':a
+        hasil =  b !== 0 ? a/b : 'tidak bisa dibagi nol';
+        break;
+      }
+
+      document.getElementById('hasil').innerText = 'Hasil:' + hasil;
+    }
+  </script>
+</body>
+</html>
